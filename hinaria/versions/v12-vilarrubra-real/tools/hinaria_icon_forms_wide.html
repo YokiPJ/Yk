@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080807}#art{position:relative;width:100vw;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 48% 44%,#6c4b1a 0%,#241b0e 39%,#090908 75%);isolation:isolate}
+.eclipse{position:absolute;top:7%;left:20%;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle at 48% 40%,#1c160c,#080807 71%);border:2px solid #e7b45e;box-shadow:0 0 38px #ad702d70,inset 0 0 20px #dca04730}
+.eclipse:before,.eclipse:after{content:"";position:absolute;inset:-6%;border:1px solid #b98a4255;border-radius:50%}.eclipse:after{inset:-11%;border-style:dashed;opacity:.45}
+.slash{position:absolute;background:#c8984935;width:140%;height:1px;left:-20%;transform:rotate(-36deg);top:31%;box-shadow:0 10px #c8984917,0 20px #c8984910}.slash.b{top:66%;transform:rotate(35deg)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block} .shade{position:absolute;inset:0;background:linear-gradient(0deg,#080807 0%,#080807f2 9%,#08080700 37%);pointer-events:none}
+.brand{position:absolute;bottom:7.2%;left:7%;right:7%;text-align:center;color:#e6bb72}.line{display:flex;align-items:center;gap:15px;justify-content:center;margin-bottom:1.2%;font:600 1.35vw Bahnschrift,Arial;letter-spacing:.43em;color:#d5ac65}.line:before,.line:after{content:"";height:1px;width:15%;background:#b78842}
+h1{font: bold 11vw Georgia,serif;letter-spacing:-.065em;line-height:1;margin:0;text-shadow:0 3px #1b1207,0 0 16px #000;transform:scaleX(1.05)}.sub{font:600 1.45vw Bahnschrift,Arial;letter-spacing:.38em;margin-top:2%;color:#a99066}
+.frame{position:absolute;inset:2.5%;border:1px solid #d7aa6540;pointer-events:none}.frame:before,.frame:after{content:"";position:absolute;width:7%;height:7%;border:2px solid #e5ba6c;top:-1px;left:-1px;border-right:0;border-bottom:0}.frame:after{top:auto;left:auto;bottom:-1px;right:-1px;transform:rotate(180deg)}
+.brand{bottom:6.5%;left:5%;right:5%}.brand h1{font-size:14vw;letter-spacing:-.055em;transform:none}.line,.sub{display:none}.shade{background:linear-gradient(0deg,#080807 0%,#080807 8%,#080807d9 17%,#08080700 43%)}.frame{display:none}.eclipse{top:6%;left:12%;width:76%;height:76%;border-color:#e7b45e;box-shadow:0 0 40px #d6973c66}.symbols{position:absolute;inset:0;opacity:.62;pointer-events:none}#art:before{content:"";position:absolute;inset:0;background:url(../prints_antes/03_cidadela_palacio.png) center 42%/cover no-repeat;filter:brightness(.78) saturate(.80);}.eclipse{display:none}.slash{display:none}.symbols{display:none}.shade{background:linear-gradient(0deg,#080807 0%,#080807f0 7%,#080807b0 17%,transparent 42%)}.brand{bottom:5%}.brand h1{font-size:13.5vw;text-shadow:0 4px 8px #000,0 0 25px #000}.vignette{position:absolute;inset:0;box-shadow:inset 0 0 115px 22px #0009;pointer-events:none}</style><script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/":"../vendor/"}}</script></head><body><div id="art"><div class="eclipse"></div><div class="slash"></div><div class="slash b"></div><svg class="symbols" viewBox="0 0 1024 1024"><g transform="translate(93 85)" fill="#c69b54"><circle r="40" fill="none" stroke="#c69b54" stroke-width="2"/><g font-family="Arial" font-size="21" text-anchor="middle"><text x="-12" y="-4">★</text><text x="12" y="-4">★</text><text x="-12" y="20">★</text><text x="12" y="20">★</text></g></g><g transform="translate(930 87)" fill="#c69b54"><path d="M-39 0 A39 39 0 1 1 39 0 Z"/><path d="M-38 5 Q0 62 38 5 Z" fill="none" stroke="#c69b54" stroke-width="2"/><path d="M-4 27H4V45H-4Z"/></g></svg><div class="vignette"></div><div class="shade" id="shade"></div><div class="brand"><div class="line">REINOS DO ECLIPSE</div><h1>HINÁRIA</h1><div class="sub">A N I M E  ·  A C T I O N  R P G</div></div><div class="frame"></div></div>
+<script type="module">
+import * as T from 'three';
+import {travelers,travelerRig} from '../src/player/anime.js';
+import {applyTransformToRig} from '../src/combat/animePowers.js';
+import {updateEntityAnimation} from '../src/player/characterAnimator.js';
+const art=document.querySelector('#art');
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.setClearColor(0,0);
+art.insertBefore(renderer.domElement,document.querySelector('#shade'));
+const scene=new T.Scene();
+scene.add(new T.HemisphereLight(0xfff4dd,0x494039,1.7));
+function light(col,pow,x,y,z){const l=new T.DirectionalLight(col,pow);l.position.set(x,y,z);scene.add(l)}
+light(0xffe4b4,2.3,-3,5,5);light(0xffbd51,3.2,2,4,-4);light(0xffe8c6,0.8,4,2,4);
+const camera=new T.OrthographicCamera(-1.93,1.93,1.93,-1.93,.1,100);camera.position.set(0,2.15,7);camera.lookAt(0,1.75,0);
+for(const spec of [{id:'goku',x:-.86,z:.10,yaw:.16},{id:'sasuke',x:.66,z:-.08,yaw:-.20}]){
+const mesh=travelerRig(travelers.find(v=>v.id===spec.id),'knight',0);mesh.position.set(spec.x,spec.id==='goku'?.03:-.08,spec.z);mesh.rotation.y=spec.yaw;scene.add(mesh);applyTransformToRig(mesh.userData.r,spec.id==='goku'?'ssj':'susanoo');
+const e={mesh,kind:'p',hp:100,x:spec.x,z:spec.z,spd:0,at:0,fl:0,action:'basic'};for(let i=0;i<6;i++)updateEntityAnimation(e,.05);
+}
+renderer.render(scene,camera);window.__PREVIEW_DONE=true;
+</script></body></html>

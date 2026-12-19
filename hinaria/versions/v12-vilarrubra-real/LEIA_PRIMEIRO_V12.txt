@@ -1,0 +1,66 @@
+HINÁRIA V12   •   VILARRUBRA REAL
+=================================
+
+Como jogar
+
+Se você abriu o ZIP, extraia todo o conteúdo antes de jogar.
+Salve sua jornada no diário da V11. Feche o servidor anterior com Ctrl+C
+na janela dele. Execute JOGAR_HINARIA.bat na pasta da V12 e mantenha a
+janela aberta. Se necessário, abra http://localhost:8080/ no navegador.
+Use Node.js 20 ou mais recente. Os recursos de jogo são locais.
+
+Sua jornada
+
+Use o mesmo navegador, perfil e endereço da jornada anterior. Se houver
+um salvamento da V11, escolha Importar e continuar. Caso só exista a
+jornada da V10, a importação também funciona. A V12 grava uma cópia
+separada no navegador. O salvamento original continua disponível.
+
+Um personagem que estava na velha vila reaparece na Praça do Sol.
+Fora dela, a posição é ajustada ao novo mapa. Se um monstro ocupar o
+lugar, a volta à praça é automática. Os trechos antigos da vila devem
+ser redescobertos. Missões, atributos, equipamentos, ouro, lugares,
+baús abertos, selos e exploração fora da vila passam para a V12.
+
+Vista aérea e passeios
+
+Na capa, clique em Ver Vilarrubra. Durante a jornada, pressione V ou
+toque em Vila, junto ao minimapa. Escolha um dos 11 pontos na imagem
+ou na lista, depois use Traçar rota a pé. Para apreciar o panorama
+sem números, clique em Ocultar pontos. O jogo pausa durante a consulta.
+O percurso continua em tempo real. WASD ou Esc cancelam a rota.
+A roda do mouse ajusta a distância da câmera. Q e E giram a vista.
+
+  1   Praça do Sol             Fonte da Aurora e Paço do Relógio
+  2   Cidadela                 Palácio das Sete Torres
+  3   Jardim de Yoki           Espelho e observatório
+  4   Alameda das Artes        Capela e tecelões
+  5   Mercado das Cores        Poço e oito bancas
+  6   Ferraria de Bram         Primeiro contato da missão dos ratos
+  7   Cais das Lanternas       Canal, cinco barcos e cinco pontes
+  8   Pomares do Oeste         Moinhos e plantações
+  9   Bairro das Rosas         Pérgola e estalagens
+ 10   Portão dos Campos        Saída leste para os ratos e as ruínas
+ 11   Portão da Floresta       Saída sul para a floresta e o litoral
+
+As ruas protegidas abrigam 27 pedestres e 10 guardas de ambientação.
+Os prédios são exteriores. Bram e Yoki continuam disponíveis para
+conversar e conduzir as missões. Use F próximo deles ou clique no NPC.
+
+O continente
+
+G abre o Atlas do mundo. A Costa de Nácar e o Bosque de Âmbar estão
+liberados desde o início. Visite os demais portais para liberar viagens.
+Derrote os primeiros quatro guardiões para despertar Vhal na Caldeira.
+Ao todo há 35 locais de descoberta, 16 baús e cinco selos.
+
+J abre o diário e o salvamento manual. H abre o guia e os ajustes
+de efeitos. M silencia o áudio. Espaço esquiva e Tab troca de alvo.
+
+Desenvolvimento
+
+npm ci instala as dependências. npm test executa os testes e
+npm run build:web gera a versão web. A nova vila é gerada em
+src/world/capital.js, royal.js e residents.js. A vista aérea usa
+a cena 3D da partida. As pastas Modelos_3D_V9 e Sons_V10 conservam
+as exportações das versões anteriores.

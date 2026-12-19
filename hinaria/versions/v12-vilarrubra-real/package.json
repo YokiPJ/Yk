@@ -1,0 +1,27 @@
+{
+  "name": "hinaria-v12",
+  "version": "12.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HINÁRIA V12 • Vilarrubra Real",
+  "scripts": {
+    "build:web": "node tools/build-web.mjs",
+    "android:add": "npm run build:web && npx cap add android",
+    "android:sync": "npm run build:web && npx cap sync android",
+    "android:open": "npm run android:sync && npx cap open android",
+    "android:debug": "npm run android:sync && node tools/assemble-debug.mjs",
+    "test:package": "node tools/test-package.mjs",
+    "start": "node server.js",
+    "test": "node test_v7_village.mjs && node tests/test_mobile_controls.cjs && node test_quest.mjs && node tests/jornada.mjs && node tests/modelos.mjs && node tests/combate.mjs && node tests/ressonancia.mjs && node tests/atlas.mjs && node tests/vilarrubra.mjs && node tests/travelers.mjs && node tests/diario.mjs && node tests/audio.mjs && node tests/offline.mjs && node tools/test-package.mjs && node tests/tower-balance.mjs",
+    "sons": "node tools/export-sounds.mjs",
+    "modelos": "node tools/export-models.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "three": "0.160.0"
+  }
+}

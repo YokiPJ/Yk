@@ -1,0 +1,57 @@
+#qt{border-top:1px solid var(--edge);font-size:12px}
+#qt:empty,.tag .qm:empty{display:none}
+#qt button.t{padding:0;color:var(--gold);background:none;border:0;box-shadow:none;text-align:left}
+#qt button.t:hover{text-decoration:underline}
+#qt .n{font:10px system-ui;color:#ffdb95}
+#qt progress{display:block;width:100%;height:5px;accent-color:#ffcf6a;margin:6px 0}
+#qb{position:absolute;z-index:6;left:50%;transform:translateX(-50%);text-align:center;padding:10px 22px;opacity:0;pointer-events:none;transition:opacity .4s}
+#qb.on{opacity:1}#qb small{display:block;font-size:12px}#qb b,.tag .qm{font:bold 19px Georgia;color:var(--gold)}
+.tag .qm{text-shadow:0 1px 3px #120c18;margin-right:3px}
+#qact{position:absolute;z-index:5;display:none;padding:11px 15px;max-width:42vw}
+#qact.on{display:block}
+body #qj{padding:20px 24px;width:min(93vw,790px);max-width:96vw;color:#f6eedd;background:radial-gradient(ellipse at 8% 0,#443245,transparent 58%),#191827;font:14px/1.45 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+#qj::backdrop{background:#100b1baa}
+#qj header,#qj nav,#qj section,#qj .qactions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#qj header{flex-wrap:nowrap;color:#ffda8c}
+#qj .x{margin-left:auto;width:36px;height:36px;padding:0}
+#qj h2,#qj article h3{margin:0;font:700 25px Georgia;color:#ffe3a5}
+#qj small{font:600 11px/1.3 system-ui;letter-spacing:.085em;text-transform:uppercase;color:#dcb77f}
+#qj nav{margin:16px 0;border-bottom:1px solid #ffc98540}
+#qj nav button{border-radius:0;border:none;border-bottom:2px solid transparent;background:none;padding:9px 6px}
+#qj nav [aria-pressed=true]{color:#ffda8c;border-color:currentColor}
+#qj button{font:600 13px system-ui;padding:9px 12px}
+#qj button:focus-visible{outline:2px solid #8ee4dd}
+#qj .qgrid{display:grid;grid-template-columns:minmax(175px,30%) 1fr;gap:22px;min-height:268px}
+#qj aside button{width:100%;text-align:left;margin-bottom:6px;border:1px solid transparent;background:#110e1b66}
+#qj aside small{display:block;margin-bottom:4px}
+#qj aside [aria-current=true]{background:#58404a;border-color:#deac67;box-shadow:inset 3px 0 #ffda8c}
+#qj aside div,#qj em{font:12px system-ui;color:#86e5d6}
+#qj article p{color:#ded5e3;margin:8px 0 14px}
+#qj ol{list-style:none;padding:0;margin:12px 0}
+#qj li{display:flex;gap:9px;margin:5px 0;color:#c2b7ca}
+#qj li span{flex:1}
+#qj .now,#qj .bounty b{color:#ffdc94}
+#qj .past b,#qj .bounty b+b{color:#82dfce}
+#qj .bounty{font-size:13px;border-top:1px solid #ffda8c2b;padding-top:10px}
+#qj .qactions{margin:14px 0}
+body #qact,#qj .qactions button:last-child{background:linear-gradient(#ffdf99,#d9a454);border:1px solid #ffdc8c;color:#261925;font-weight:700;box-shadow:0 3px 12px #10081955}
+#qj section{border-top:1px solid #ffda8c33;margin-top:10px;padding-top:12px;font-size:13px}
+#qj section button{font-size:12px;padding:8px}
+#qj section button:disabled{opacity:.65}
+#qMessage:not(:empty){color:#a6f2df;margin-top:8px}
+#qj footer{margin-top:14px}
+@media(max-width:660px){
+ body #qj{padding:14px}
+ #qj .qgrid{display:block;min-height:0}
+ #qj aside{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+ #qj aside button{flex:1 1 120px;font-size:12px;padding:7px;margin:0}
+ #qj aside div{width:100%}
+ #qj h2,#qj article h3{font-size:20px}
+ #qj small{font-size:10px}
+ #qj nav{margin:7px 0}
+ #qj header svg{width:28px}
+ #qj nav button{font-size:12px}
+ #qj section{gap:5px}
+ #qj section strong{width:100%}
+ body #qact{font-size:12px}
+}

@@ -1,0 +1,57 @@
+HINÁRIA V9 • 52 modelos em glTF 2.0 binário
+
+Modelos em escala de jogo. Eixo Y para cima. Cores por vértice. As animações usam transformações dos grupos articulados.
+Abra os arquivos em um visualizador compatível com GLB, como o Blender.
+
+Modelos_3D_V9\Personagens\01_Cavaleiro.glb   |   Cavaleiro   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Personagens\02_Paladino.glb   |   Paladino   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Personagens\03_Feiticeiro.glb   |   Feiticeiro   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Personagens\04_Druida.glb   |   Druida   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Personagens\05_Bram_o_Ferreiro.glb   |   Bram, o Ferreiro   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Personagens\06_Yoki_o_Olho_Parado.glb   |   Yoki, o Olho-Parado   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Monstros\07_Rato.glb   |   Rato   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Monstros\08_Bandido.glb   |   Bandido   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Monstros\09_Esqueleto.glb   |   Esqueleto   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Monstros\10_Troll.glb   |   Troll   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Monstros\11_Orc.glb   |   Orc   |   Repouso, Caminhada, Corrida, Acao, Impacto, Queda, Esquiva, Preparo, Atordoado, Eco
+Modelos_3D_V9\Construcoes\12_Casa_das_Rosas.glb   |   Casa das Rosas   |   
+Modelos_3D_V9\Construcoes\13_Moinho_do_Oeste.glb   |   Moinho do Oeste   |   Girar
+Modelos_3D_V9\Construcoes\14_Casa_dos_Teceloes.glb   |   Casa dos Tecelões   |   
+Modelos_3D_V9\Construcoes\15_Oficina_da_Roda.glb   |   Oficina da Roda   |   
+Modelos_3D_V9\Construcoes\16_Taverna_do_Sol.glb   |   Taverna do Sol   |   
+Modelos_3D_V9\Construcoes\17_Capela_da_Estrela.glb   |   Capela da Estrela   |   
+Modelos_3D_V9\Construcoes\18_Fundicao.glb   |   Fundição   |   
+Modelos_3D_V9\Construcoes\19_Cabana_da_Floresta.glb   |   Cabana da Floresta   |   
+Modelos_3D_V9\Construcoes\20_Ferraria_de_Bram.glb   |   Ferraria de Bram   |   
+Modelos_3D_V9\Construcoes\21_Portao_de_Vilarrubra.glb   |   Portão de Vilarrubra   |   
+Modelos_3D_V9\Construcoes\22_Ponte.glb   |   Ponte   |   
+Modelos_3D_V9\Construcoes\23_Caverna_Sombria.glb   |   Caverna Sombria   |   
+Modelos_3D_V9\Cenario\24_Espelho_de_Yoki.glb   |   Espelho de Yoki   |   
+Modelos_3D_V9\Cenario\25_Bau_de_tesouro.glb   |   Baú de tesouro   |   Abrir
+Modelos_3D_V9\Cenario\26_Poco.glb   |   Poço   |   
+Modelos_3D_V9\Cenario\27_Banca_rubra.glb   |   Banca rubra   |   
+Modelos_3D_V9\Cenario\28_Banca_verde.glb   |   Banca verde   |   
+Modelos_3D_V9\Cenario\29_Lanterna.glb   |   Lanterna   |   
+Modelos_3D_V9\Cenario\30_Floreira.glb   |   Floreira   |   
+Modelos_3D_V9\Cenario\31_Placas.glb   |   Placas   |   
+Modelos_3D_V9\Cenario\32_Cerca.glb   |   Cerca   |   
+Modelos_3D_V9\Cenario\33_Plantacao.glb   |   Plantação   |   
+Modelos_3D_V9\Cenario\34_Barril.glb   |   Barril   |   
+Modelos_3D_V9\Cenario\35_Caixote.glb   |   Caixote   |   
+Modelos_3D_V9\Cenario\36_Lampiao.glb   |   Lampião   |   
+Modelos_3D_V9\Cenario\37_Pinheiro.glb   |   Pinheiro   |   
+Modelos_3D_V9\Cenario\38_Macieira.glb   |   Macieira   |   
+Modelos_3D_V9\Cenario\39_Arvore_seca.glb   |   Árvore seca   |   
+Modelos_3D_V9\Cenario\40_Arbusto.glb   |   Arbusto   |   
+Modelos_3D_V9\Cenario\41_Capim.glb   |   Capim   |   
+Modelos_3D_V9\Cenario\42_Flores.glb   |   Flores   |   
+Modelos_3D_V9\Cenario\43_Rocha.glb   |   Rocha   |   
+Modelos_3D_V9\Cenario\44_Pedra.glb   |   Pedra   |   
+Modelos_3D_V9\Cenario\45_Cristais.glb   |   Cristais   |   
+Modelos_3D_V9\Cenario\46_Tronco.glb   |   Tronco   |   
+Modelos_3D_V9\Cenario\47_Muralha.glb   |   Muralha   |   
+Modelos_3D_V9\Cenario\48_Coluna.glb   |   Coluna   |   
+Modelos_3D_V9\Cenario\49_Altar.glb   |   Altar   |   
+Modelos_3D_V9\Cenario\50_Tenda.glb   |   Tenda   |   
+Modelos_3D_V9\Cenario\51_Tocha.glb   |   Tocha   |   
+Modelos_3D_V9\Cenario\52_Fogueira.glb   |   Fogueira   |   

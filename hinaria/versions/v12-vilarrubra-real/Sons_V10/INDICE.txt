@@ -1,0 +1,58 @@
+HINÁRIA 10 • RESSONÂNCIA
+WAV PCM • Mono • 16 bits • 32000 Hz
+O jogo aplica volume, panorama e reverberação em tempo real.
+
+Combate   |   kn0   |   Golpe brutal   |   0.589 s
+Combate   |   kn1   |   Grito de guerra   |   0.980 s
+Combate   |   kn2   |   Escudo de ferro   |   1.198 s
+Combate   |   pa0   |   Tiro certeiro   |   0.700 s
+Combate   |   pa1   |   Chuva de flechas   |   0.790 s
+Combate   |   pa2   |   Passo veloz   |   0.694 s
+Combate   |   so0   |   Bola de fogo   |   0.900 s
+Combate   |   so1   |   Explosão   |   1.230 s
+Combate   |   so2   |   Fúria arcana   |   1.080 s
+Combate   |   dr0   |   Raio de gelo   |   0.909 s
+Combate   |   dr1   |   Cura   |   1.502 s
+Combate   |   dr2   |   Nova gélida   |   1.021 s
+Combate   |   slash   |   Corte   |   0.554 s
+Combate   |   bow   |   Disparo   |   0.212 s
+Combate   |   ember   |   Brasa   |   0.320 s
+Combate   |   frost   |   Geada   |   0.327 s
+Combate   |   impact   |   Impacto   |   0.252 s
+Combate   |   finisher   |   Eco   |   0.739 s
+Combate   |   critical   |   Crítico   |   0.480 s
+Combate   |   dodge   |   Esquiva   |   0.428 s
+Combate   |   perfect   |   Esquiva perfeita   |   0.752 s
+Combate   |   hurt   |   Dano recebido   |   0.403 s
+Combate   |   block   |   Bloqueio   |   0.488 s
+Combate   |   replay   |   Replay   |   1.476 s
+Combate   |   revive   |   Retorno à praça   |   1.649 s
+Combate   |   defeat   |   Inimigo derrotado   |   0.533 s
+Combate   |   warning   |   Perigo   |   0.344 s
+Combate   |   rat   |   Bote   |   0.240 s
+Combate   |   bandit   |   Investida   |   0.562 s
+Combate   |   skeleton   |   Corte sombrio   |   0.310 s
+Combate   |   troll   |   Abalo   |   0.750 s
+Combate   |   orc   |   Ruptura   |   0.588 s
+Interface   |   click   |   Selecionar   |   0.072 s
+Interface   |   open   |   Abrir painel   |   0.379 s
+Interface   |   close   |   Fechar painel   |   0.279 s
+Interface   |   start   |   Iniciar jornada   |   1.304 s
+Interface   |   target   |   Fixar alvo   |   0.134 s
+Interface   |   deny   |   Ação indisponível   |   0.159 s
+Interface   |   save   |   Salvar   |   0.416 s
+Interface   |   quest   |   Missão aceita   |   0.844 s
+Interface   |   reward   |   Missão entregue   |   1.282 s
+Interface   |   discovery   |   Descoberta   |   1.241 s
+Interface   |   chest   |   Tesouro   |   0.747 s
+Interface   |   level   |   Nível alcançado   |   1.546 s
+Ambiente   |   grass   |   Passo na relva   |   0.135 s
+Ambiente   |   stone   |   Passo na pedra   |   0.252 s
+Ambiente   |   wood   |   Passo sobre madeira   |   0.125 s
+Ambiente   |   sand   |   Passo na areia   |   0.210 s
+Ambiente   |   forge   |   Ferraria   |   0.531 s
+Ambiente   |   bird   |   Pássaro dos campos   |   0.334 s
+Ambiente   |   drop   |   Gota na caverna   |   0.422 s
+Ambiente   |   leaves   |   Folhagem   |   1.350 s
+Ambiente   |   stream   |   Correnteza   |   1.850 s
+Ambiente   |   cinder   |   Fogo da forja   |   1.450 s

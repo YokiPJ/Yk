@@ -1,0 +1,69 @@
+#cover .collections #cityCover,#mmw #cityOpen{color:#29182b;background:linear-gradient(#ffe7a2,#d79c4d);border:1px solid #fff0c3;font-weight:750;text-shadow:none}
+#mmw #cityOpen{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:5px;padding:5px 14px;font:700 12px system-ui;box-shadow:0 2px 8px #160b18a8}
+#mmw.off #cityOpen{display:none}
+#cityOpen kbd{border:1px solid #795730;padding:0 3px;border-radius:3px}
+#cityBook{--plan:min(87dvh,calc(106dvh - 166px),calc(96vw - 325px),1020px);width:max-content;max-width:97vw;max-height:96dvh;box-sizing:border-box;background:radial-gradient(ellipse at 26% 0,#423143,#171522 65%);color:#fff2d3;box-shadow:0 18px 64px #000b,inset 0 0 0 4px #15111c,inset 0 0 0 5px #735139;border:1px solid #dbad67;border-radius:12px;padding:18px 21px;font:14px/1.35 system-ui;scrollbar-width:thin;scrollbar-color:#917354 #21172a}
+#cityBook::backdrop{background:#090910dd;backdrop-filter:blur(6px)}
+#cityBook header,#cityBook footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cityBook header{padding-bottom:13px}
+#cityBook h2,#cityBook h3{font:700 28px Georgia,serif;color:#ffe0a1;margin:0}
+#cityBook small{color:#ecc183;font:600 10px system-ui;letter-spacing:.18em}
+#cityBook button{border:1px solid #916a45;border-radius:5px;background:#322636;font:600 13px system-ui;padding:8px 14px;color:#ffeac3;cursor:pointer}
+#cityBook button:hover{filter:brightness(1.23)}
+#cityBook .cityGrid{display:grid;grid-template-columns:var(--plan) 238px;gap:19px;align-items:center}
+#cityPlan{position:relative;width:100%;box-shadow:0 0 0 1px #ffe29d,0 0 0 4px #2a1721,0 0 0 5px #9d754a}
+#cityView{display:block;width:100%;height:auto;aspect-ratio:9/8;touch-action:pan-y}
+#cityBook .cityPin{position:absolute;z-index:1;transform:translate(-50%,-50%);background:#17101eef;font:700 13px system-ui;text-shadow:0 1px 1px #000;border:1.5px solid #f4ce83;padding:0;width:28px;height:28px;border-radius:100%;box-shadow:0 0 0 2px #1c15259a,0 3px 9px #000a}
+#cityBook .cityPin[aria-pressed=true]{background:#ffe59d;color:#32172b;text-shadow:none;outline:2px solid #fff7d9;outline-offset:3px;z-index:3}
+#cityBook .clean .cityPin,#cityBook .clean #cityHero{display:none}
+#cityHero{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#27deee;border:2px solid #fff;box-shadow:0 0 0 2px #1a526a;z-index:4}
+#cityBook aside{display:flex;flex-direction:column;align-self:stretch;gap:9px}
+#cityList{display:grid;gap:3px}
+#cityList button{display:flex;align-items:center;gap:10px;text-align:left;padding:4px 9px;background:#262233;border-color:#443948;color:#e1d5cf;height:clamp(28px,4.7dvh,42px)}
+#cityList button[aria-pressed=true]{background:#493347;border-color:#f3c879;color:#ffe6af}
+#cityList i{color:#d8a95e;font:bold 13px Georgia;width:16px;text-align:center}
+#cityBook h3{font-size:19px;margin-top:auto}
+#cityDetail{font-size:13px;color:#cec5d5;min-height:36px}
+#cityBook #cityWalk{background:linear-gradient(#ffe2a1,#d19851);color:#271826;border-color:#ffdf94}
+#cityWalk:disabled{opacity:.64;cursor:default}
+#cityBook footer{font-size:12px;color:#d4c6b2;padding-top:13px}
+#cityBook #cityPins{font-size:12px;padding:4px 10px}
+@media(pointer:coarse){#cityOpen kbd{display:none}#mmw #cityOpen{left:auto;right:-7px;top:-10px;bottom:auto;padding:6px 10px;transform:none}}
+@media(max-width:770px) and (orientation:portrait){
+ #cityBook{padding:13px;--plan:min(88vw,51dvh)}
+ #cityBook .cityGrid{display:block;width:var(--plan)}
+ #cityBook h2{font-size:21px}
+ #cityBook small,#cityBook footer span{display:none}
+ #cityBook footer{padding-top:9px;justify-content:center}
+ #cityList{grid-template-columns:1fr 1fr;gap:3px}
+ #cityList button{font-size:11px;gap:4px;padding:3px;height:32px}
+ #cityBook aside{margin-top:8px;gap:5px}
+ #cityDetail{font-size:11px;min-height:20px}
+ #cityBook .cityPin{width:21px;height:21px;font-size:11px}
+ #cityBook h3{font-size:16px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #cityBook{padding:12px;--plan:min(81dvh,calc(106dvh - 132px),calc(96vw - 330px))}
+ #cityBook .cityGrid{grid-template-columns:var(--plan) 273px}
+ #cityList{grid-template-columns:1fr 1fr}
+ #cityList button{font-size:10px;gap:3px;padding:3px;height:29px}
+ #cityBook small,#cityBook footer span{display:none}
+ #cityBook h2{font-size:20px}
+ #cityBook aside{gap:4px}
+ #cityBook footer{justify-content:center}
+ #cityBook .cityPin{width:19px;height:19px;font-size:10px}
+}
+@media(orientation:landscape) and (max-height:650px){
+ #cityBook{padding:12px 14px}
+ #cityBook header{padding-bottom:8px}
+ #cityBook aside{gap:5px}
+ #cityBook #cityDetail{min-height:28px}
+ #cityList button{height:28px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:590px){
+ #cityBook header{padding-bottom:6px}
+ #cityBook aside{gap:4px}
+ #cityList button{font-size:10px}
+ #cityBook #cityDetail{min-height:0;font-size:11px}
+ #cityBook footer{padding-top:7px}
+}

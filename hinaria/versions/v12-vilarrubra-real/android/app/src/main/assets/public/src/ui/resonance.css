@@ -1,0 +1,63 @@
+#cover .collections{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+#cover .collections button,#cover #audition button,#cover #audition select,#manual select{
+ background:linear-gradient(#3d3049,#271e33);color:#ffdf9f;border:1px solid #987348;
+ font:600 14px/1.3 system-ui;letter-spacing:.01em;border-radius:7px;cursor:pointer;padding:10px 16px
+}
+#cover .collections #preview{color:#aef3ef;border-color:#629993}
+#cover .collections button:hover,#cover #audition button:hover{filter:brightness(1.28)}
+#cover [data-mute]:before{content:"";display:inline-block;background:#ad99ae;width:7px;height:7px;vertical-align:middle;margin-right:7px;border-radius:50%}
+#cover [data-mute][aria-pressed=true]:before{background:#7be1c4;box-shadow:0 0 8px #6ae4d4}
+#manual #mixer{border-top:1px solid #8874556b;margin-top:12px;padding-top:10px}
+#manual #mixer summary{font-weight:600;color:#ffdf9f;cursor:pointer}
+#manual #mixer label{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:default}
+#manual #mixer input{width:100%;flex:1;min-width:36px;cursor:pointer}
+#manual #mixer select{font-size:13px;padding:5px 10px}
+#manual #mixGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin:14px 0}
+#manual #mixGrid output{min-width:37px;text-align:right;color:#9fe2dc}
+#cover #audition{
+ --ray:#5edcff;color:#fff0d0;position:fixed;padding:18px 26px 22px;box-sizing:border-box;
+ background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--ray) 18%,#241732),#171524 69%,#110f1b);
+ width:min(94vw,896px);height:min(94dvh,805px);margin:auto;border:1px solid #bb955b;border-radius:14px;overflow:auto;
+ box-shadow:inset 0 0 0 4px #161322,0 22px 70px #000a
+}
+#cover #audition[open]{display:flex;flex-direction:column;align-items:stretch;gap:11px}
+#cover #audition::backdrop{background:#0b0916d9;backdrop-filter:blur(8px)}
+#audition header,#audition .fxBar,#audition #castLabel,#audition .fxPicks{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none
+}
+#audition header{text-align:left}
+#audition header small{color:#e4c28c;font:600 11px system-ui;letter-spacing:.16em}
+#audition header h2{font:700 clamp(21px,4dvh,30px) Georgia,serif;margin:3px 0 0}
+#showcase{position:relative;flex:1;min-height:140px}
+#showcase canvas{position:absolute;inset:0;pointer-events:none}
+#audition #castLabel{margin:0 auto;width:min(580px,100%)}
+#castLabel b{font:700 clamp(17px,3.1dvh,25px) Georgia,serif;color:color-mix(in srgb,var(--ray),white 22%);text-align:left}
+#castLabel span{font:500 12px system-ui;color:#ded6e5;letter-spacing:.08em;white-space:nowrap}
+#audition #wave{position:relative;height:32px;flex:none;align-self:center;width:min(580px,100%)}
+#wave svg{position:absolute;inset:0;width:100%;height:100%;stroke:#736885;stroke-width:2;stroke-linecap:round;fill:none}
+#wave svg+svg{stroke:var(--ray);clip-path:inset(0 calc(100% - var(--progress,0%)) 0 0)}
+#audition .fxPicks,#audition .fxBar{align-self:center;width:min(580px,100%)}
+#cover #audition select{color:#fff0dc;width:48%;background-color:#261c32;font-size:15px}
+#cover #audition select option,#manual option{background:#251f30}
+#cover #audition #again{background:linear-gradient(#ffeab6,#e9ac55);color:#311c24;border-color:#ffdf9c;padding:10px 26px}
+#audition .fxBar label{font-size:14px;display:flex;align-items:center;gap:5px;cursor:pointer}
+#audition .fxBar input{accent-color:#ffcd79;width:16px;height:16px;cursor:pointer}
+#manual header{position:sticky;top:-18px;background:#221f30;z-index:2}
+@media(max-width:610px){
+ #manual #mixGrid{grid-template-columns:1fr}
+ #cover .collections{gap:5px}
+ #cover .collections button,#cover .collections #gallery,#cover #audition button,#cover #audition #again,#cover #audition select{padding:10px 8px;font-size:12px}
+ #cover #audition{padding:13px}
+ #cover #audition .fxPicks,#cover #audition .fxBar{gap:6px}
+ #castLabel span,#audition .fxBar label{font-size:11px}
+ #audition #wave{height:24px}
+ #manual header{top:-14px}
+}
+@media(max-height:510px){
+ #cover #audition{padding:9px 15px}
+ #cover #audition[open]{gap:4px}
+ #audition header small,#audition #wave{display:none}
+ #cover #audition button,#cover #audition #again,#cover #audition select{padding:5px 9px;font-size:12px}
+ #cover #audition #castLabel b{font-size:16px}
+ #showcase{min-height:102px}
+}

@@ -1,6 +1,11 @@
 # HINÁRIA · jogo e ferramentas
 
 Versão 1.3.0-beta.4, Three.js r160, PixiJS 8.6.6 no desktop, Canvas2D para o HUD touch e Capacitor 7 no Android.
+## Edições e versões preservadas
+
+- **[Hinária V12 — Vilarrubra Real](versions/v12-vilarrubra-real/README.md)**: edição independente 12.0.0, com fontes, recursos offline, projeto Android, ferramentas e testes. Foi adicionada como linha separada; não substitui a 1.3.0 Beta 4 nem altera a versão estável 1.2.2.
+- **Hinária 1.3.x**: linha atual de desenvolvimento descrita neste guia, com a Beta 4 como pré-release publicada.
+
 
 Consulte o [guia para jogar](../README.md) ou o [guia de desenvolvimento](docs/DESENVOLVIMENTO.md) para compilar, testar e publicar. As [correções e otimizações mobile](docs/MOBILE_1.3.0-beta.4.md) têm medições e limitações. O APK beta limita a iluminação da vila, simplifica materiais do cenário e inicia sem exigir import maps no WebView.
 

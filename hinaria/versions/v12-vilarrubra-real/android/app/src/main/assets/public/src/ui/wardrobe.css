@@ -1,0 +1,45 @@
+#wardrobe{border-top:1px solid #bf905a61;margin:6px 0 10px;padding-top:8px}
+#wardrobe [hidden]{display:none!important}
+.wardTabs{display:flex;align-items:center;gap:5px;margin-bottom:10px}
+#wardrobe .wardTabs button{display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px;border-color:transparent;background:none;box-shadow:none;padding:7px 10px;color:#e1d6e8}
+#wardrobe .wardTabs [aria-pressed=true]{color:#ffe1a2;border-color:#ca985e90;background:#553543}
+#wardrobe #turnHero{margin-left:auto;color:#8ee5da;padding-right:4px}
+#travelers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#travelers button{padding:3px 1px 5px;line-height:1.2;background:linear-gradient(150deg,#423246,#1d1927);border-color:#90728d70;color:#e9dbef;font-size:12px;box-shadow:none}
+#travelers img{width:min(100%,54px);height:auto;display:block;border-radius:4px;margin:0 auto 3px}
+#wardrobe button:hover,#travelers [aria-pressed=true]{background:#6a4044;color:#ffe6a3;border-color:#ffc85e;box-shadow:0 0 0 1px #ffc85e}
+#wardrobe button:focus-visible{outline:2px solid #8aefe1}
+#costume{text-align:center;font:600 16px/1.3 Georgia,serif;color:#ffdc9a;margin:9px 0 1px}
+#cc #skn{max-height:none;gap:6px}
+@media(max-width:590px),(max-height:610px){
+ #wardrobe{margin:4px 0 6px;padding-top:4px}
+ #wardrobe .wardTabs button{font-size:12px;padding:6px 9px}
+ #travelers{gap:3px}
+ #travelers button{font-size:11px}
+ #cc #costume{font-size:14px;margin-top:6px}
+ body #cc #cls button{padding:5px;min-height:38px;font-size:11px}
+ body #cc #cls b{font-size:13px}
+ #cc #loadout{line-height:1.35;padding:4px 0;font-size:12px}
+ #cc .wardTabs{margin-bottom:5px}
+ body #cc .cch{min-height:auto;font-size:19px}
+}
+@media(max-height:480px){
+ body #cc .cch{display:none}
+ body #cc #cls{margin:0 0 4px}
+ #cc #travelers img{width:min(36px,100%);margin:0 auto 2px}
+ #cc #skn .sw{flex-basis:31px;height:31px}
+}
+
+/* Pack 10: Sessão Anime (Cards exclusivos) */
+#travelers.shonen-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:min(32vh,228px);overflow-y:auto;padding-right:2px}
+#travelers .shonen-card{display:flex;align-items:center;gap:7px;text-align:left;padding:6px 8px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--ac,#ffae38),transparent 48%);background:linear-gradient(145deg,color-mix(in srgb,var(--ac,#ffae38),#1d172e 82%),#141122);color:#fff5e2;transition:transform .14s,box-shadow .16s}
+#travelers .shonen-card img{width:46px;height:46px;flex:none;margin:0;border-radius:8px;border:1.5px solid var(--ac,#ffae38)}
+#travelers .shonen-card .sc-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+#travelers .shonen-card b{font:800 14px/1.1 Georgia,serif;color:#fff8e6}
+#travelers .shonen-card .sc-badge{display:inline-block;width:fit-content;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--ac,#ffae38),transparent 78%);border:1px solid color-mix(in srgb,var(--ac,#ffae38),transparent 35%);color:var(--ac,#ffd56b);font:800 9.5px/1 system-ui;letter-spacing:.03em}
+#travelers .shonen-card small{font:500 10px/1.2 system-ui;color:#d6cae6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#travelers .shonen-card[aria-pressed=true],#travelers .shonen-card:hover{border-color:var(--ac,#ffd24a);box-shadow:0 0 16px color-mix(in srgb,var(--ac,#ffd24a),transparent 55%);transform:translateY(-1px)}
+@media(max-width:520px){
+ #travelers.shonen-grid{grid-template-columns:1fr;gap:6px}
+ #travelers .shonen-card img{width:42px;height:42px}
+}

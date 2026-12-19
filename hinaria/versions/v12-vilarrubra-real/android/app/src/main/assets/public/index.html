@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15130f">
+<link rel="icon" href="data:,">
+<title>HINÁRIA — Um Mundo Além dos Sonhos</title>
+<link rel="stylesheet" href="src/ui/journey.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/": "./vendor/"
+  }
+}
+</script>
+<style>
+:root{
+  --bg:#cdc4ab;--panel:#ddd3b8;--edge:#6f6650;--ink:#2a2418;--gold:#7a5c0a;--hp:#3f9a3a;--hpbg:#5a2a24;--xp:#c9a227;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a17;--panel:#2d2b26;--edge:#5a554a;--ink:#e8dcc0;--gold:#e0b93f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1a17;--panel:#2d2b26;--edge:#5a554a;--ink:#e8dcc0;--gold:#e0b93f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;overflow:hidden}
+body{position:relative;background:var(--bg);color:var(--ink);font:15px/1.35 "Pixelify Sans",ui-monospace,Menlo,Consolas,monospace}
+#wrap,#ov{position:absolute;inset:0}
+#ov{pointer-events:none;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.panel{background:var(--panel);border:2px solid var(--edge);border-radius:2px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),inset -1px -1px 0 rgba(0,0,0,.35)}
+#hud{position:absolute;left:8px;top:8px;width:min(210px,52vw);padding:7px 9px}
+#hud b{color:var(--gold)}
+.row{display:flex;justify-content:space-between}
+.bar{height:12px;background:var(--hpbg);border:1px solid var(--edge);margin:3px 0 6px}
+.bar i{display:block;height:100%;width:100%;background:var(--hp)}
+.bar.xp{height:7px;background:#2a2417;margin-bottom:0}.bar.xp i{background:var(--xp);width:0}
+#con{position:absolute;left:8px;right:8px;bottom:8px;max-width:560px;padding:6px}
+#log{height:7.6em;overflow:auto;padding:2px 4px;font-size:14px}
+#log p{margin:0 0 2px}.npc{color:var(--gold)}.sys{opacity:.75}.dmg{color:#b5372e}
+#say{width:100%;box-sizing:border-box;margin-top:4px;padding:6px;font:inherit;background:rgba(0,0,0,.14);color:var(--ink);border:1px solid var(--edge)}
+.tag{position:absolute;transform:translate(-50%,-100%);font-size:12px;text-align:center;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #000}
+.tag u{display:block;width:34px;height:4px;margin:1px auto 0;background:#4a1d19;text-decoration:none}
+.tag s{display:block;height:100%;background:#4cc24a;text-decoration:none}
+.fl{position:absolute;transform:translate(-50%,-50%);font-weight:600;text-shadow:0 1px 2px #000}
+button{font:inherit;color:var(--ink);background:rgba(0,0,0,.12);border:1px solid var(--edge);padding:6px 8px;cursor:pointer}
+button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+#ccw{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:8px;z-index:5;pointer-events:none}
+#cc{pointer-events:auto;width:min(420px,100%);padding:10px}
+#cls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#cls button{text-align:left;font-size:13px}
+#skn{display:flex;gap:8px;margin-bottom:8px}
+.sw{width:34px;height:34px;border-radius:50%;padding:0}
+#go{width:100%}
+.bar.mp{height:8px;background:#1d2a4a}.bar.mp i{background:#3a7bd5}
+#hot{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:2}
+#hot button{min-width:118px;text-align:left;font-size:13px}
+#chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;max-height:5.5em;overflow:auto}#chips:empty{display:none}#chips button{padding:3px 8px;font-size:12px}
+#joy{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:max(22px,env(safe-area-inset-bottom,0px));width:clamp(104px,28vmin,156px);height:clamp(104px,28vmin,156px);border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.18) 0 55%,rgba(0,0,0,.34) 100%);border:2px solid var(--edge);display:none;touch-action:none;z-index:3;transition:background .12s,border-color .12s}
+#joy::before{content:'';position:absolute;inset:-20px}
+#joy.on{background:radial-gradient(circle,rgba(255,255,255,.08) 0 55%,rgba(0,0,0,.42) 100%);border-color:rgba(255,255,255,.7)}
+#knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid var(--edge);pointer-events:none;will-change:transform;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#joy.on #knob{background:rgba(255,255,255,.8)}
+#wrap,#hud,#hot,#joy,#chips{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+#mmw{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:8px;z-index:3;border:2px solid var(--edge);border-radius:8px;background:rgba(0,0,0,.4);overflow:hidden;-webkit-user-select:none;user-select:none}
+#mm{display:block;touch-action:manipulation}
+#mmx{position:absolute;left:2px;top:2px;width:22px;height:22px;padding:0;font-size:13px;line-height:1;border-radius:50%;opacity:.85}
+#mmw.off{border:0;background:none;overflow:visible}#mmw.off #mm{display:none}#mmw.off #mmx{position:static;width:34px;height:34px}
+@media (pointer:coarse){#mmw{top:auto;bottom:calc(22px + 134px + 10px);right:max(14px,env(safe-area-inset-right,0px))}}
+@media (pointer:coarse){
+  :root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  #joy{display:block}
+  #hud{width:min(168px,44vw);font-size:13px}
+  #con{left:calc(min(168px,44vw) + 16px);right:8px;top:8px;bottom:auto;max-width:none;padding:4px;opacity:.88}
+  #log{height:6em;font-size:12px}
+  #say{display:none}
+  #hot{right:14px;bottom:22px;top:auto;transform:none;display:grid;grid-template-columns:repeat(3,58px);gap:8px}
+  #hot button{min-width:0;width:58px;height:58px;border-radius:50%;padding:2px;font-size:9px;line-height:1.1;text-align:center;white-space:normal;overflow:hidden}
+  #cc{max-height:58vh;overflow:auto}
+}
+#hud .row button{flex:1;font-size:13px;padding:4px 6px}
+
+:root{--ib:url("assets/ui/cover_02.jpg");--ic:url("assets/ui/cover_03.jpg");--ia:url("assets/ui/cover_01.jpg")}
+#cover{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:10px;box-sizing:border-box;text-align:center;color:#e8dcc0;background:radial-gradient(ellipse at 50% 30%,#3b3358 0%,#15130f 72%);transition:opacity .5s}
+#cover.out{opacity:0;pointer-events:none}
+#cover h1{margin:0;font-size:clamp(26px,7.5vh,54px);letter-spacing:.1em;text-transform:uppercase;color:#e0b93f;text-shadow:0 3px 0 #5a4410,0 6px 18px rgba(0,0,0,.6)}
+#cover p{margin:0;opacity:.8;font-size:clamp(12px,2.6vh,16px)}
+#cover small{opacity:.55;font-size:11px;max-width:90vw}
+#cv{display:flex;align-items:center;justify-content:center;gap:2.2vw}
+.cd{--w:min(27vw,29vh);width:var(--w);aspect-ratio:3/4;border:3px solid #e8dcc0;border-radius:8px;background-color:#fff;background-size:cover;background-repeat:no-repeat;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.cd.a{background-image:var(--ia);background-position:50% 18%;transform:rotate(-5deg)}
+.cd.b{--w:min(33vw,35vh);background-image:var(--ib);background-position:22% 20%;z-index:1}
+.cd.c{background-image:var(--ic);background-position:50% 25%;transform:rotate(5deg)}
+#play{font-size:clamp(16px,3.6vh,22px);padding:.5em 2.2em;background:#e0b93f;color:#15130f;border:3px solid #5a4410;border-radius:4px;letter-spacing:.08em}
+.cch{display:flex;align-items:center;gap:6px}
+.th{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);background-size:cover}
+.t1{background-image:var(--ia);background-position:50% 18%}.t2{background-image:var(--ib);background-position:22% 15%}.t3{background-image:var(--ic);background-position:50% 22%}
+#hot button{position:relative;overflow:hidden}
+#hot button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--cd,0)*100%);background:rgba(0,0,0,.55);pointer-events:none}
+#hot button.nm{opacity:.55}
+#chatb{position:absolute;z-index:4;left:8px;bottom:8px;padding:6px 12px}
+#chatb.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+#con{bottom:50px}
+#con.off{display:none}
+#toast{position:absolute;z-index:4;left:50%;top:8px;transform:translateX(-50%);max-width:min(60vw,420px);padding:4px 10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center}
+@media (pointer:coarse){#chatb{left:auto;right:8px;top:8px;bottom:auto}#con{top:52px;bottom:auto}#toast{left:calc(min(168px,44vw) + 16px);right:76px;transform:none;max-width:none}#log{height:4.8em}}
+#cover{overflow:auto;justify-content:flex-start;gap:calc(var(--vh,1vh)*2);padding:calc(var(--vh,1vh)*3) 10px 96px}
+#cover>*{flex:none}
+#cover h1{margin-top:auto;font-size:clamp(22px,calc(var(--vh,1vh)*7),50px)}
+#cover p{font-size:clamp(11px,calc(var(--vh,1vh)*2.6),15px)}
+#cover small{margin-bottom:auto}
+.cd{--w:min(26vw,calc(var(--vh,1vh)*25));height:calc(var(--w)*4/3)}
+.cd.b{--w:min(32vw,calc(var(--vh,1vh)*31))}
+#play{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:21;white-space:nowrap;font-size:clamp(16px,calc(var(--vh,1vh)*4),22px);animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{transform:translateX(-50%) scale(1.06)}}
+#cc{display:flex;flex-direction:column}
+#cc>*{flex:none}
+#go{position:sticky;bottom:0;z-index:2;background:#e0b93f;color:#15130f;border:2px solid #5a4410;font-weight:600;letter-spacing:.06em;padding:10px;box-shadow:0 -8px 8px var(--panel)}
+@media (pointer:coarse){#cc{max-height:calc(var(--vh,1vh)*62)}}
+@media (max-height:430px){#cls{gap:4px;margin:4px 0}#cls button{padding:3px 6px;font-size:12px}}
+#skn{flex-wrap:wrap}
+#cc{padding-bottom:72px}
+#go{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(280px,72vw);z-index:22;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+
+/* V6 mobile: responsive title/skin menu and reliable touch zones. */
+#joy { touch-action:none; -webkit-user-select:none; user-select:none; }
+#knob { box-sizing:border-box; }
+#skn { display:flex; flex-wrap:wrap; max-height:min(20vh,140px); overflow-y:auto; padding:5px 2px; align-content:flex-start; }
+#skn .sw { flex:0 0 38px; width:38px; height:38px; background-size:cover; background-position:center; }
+#skn .sw:focus-visible, #cls button:focus-visible { outline:3px solid #e0b93f; outline-offset:2px; }
+#cc .cch { min-height:36px; }
+#cover { background:radial-gradient(ellipse at 50% 30%,#3b3358 0%,#15130f 72%); }
+@media (pointer:coarse) {
+  #joy { bottom:max(20px,env(safe-area-inset-bottom,0px)); left:max(16px,env(safe-area-inset-left,0px)); }
+  #cc { width:min(420px,calc(100vw - 20px)); max-height:calc(var(--vh,1vh)*70); }
+  #skn { max-height:calc(var(--vh,1vh)*17); }
+  #hot { bottom:max(24px,env(safe-area-inset-bottom,0px)); }
+}
+@media (max-width:450px) and (max-height:850px) {
+  #hud { padding:5px 7px; }
+  #con { left:calc(min(168px,44vw) + 12px); right:5px; padding:3px; }
+  #cover h1 { letter-spacing:.04em; }
+}
+</style>
+<link rel="stylesheet" href="src/ui/ecos.css">
+<link rel="stylesheet" href="src/ui/resonance.css">
+<link rel="stylesheet" href="src/ui/atlas.css">
+<link rel="stylesheet" href="src/ui/town.css">
+<link rel="stylesheet" href="src/ui/journal.css">
+<link rel="stylesheet" href="src/ui/wardrobe.css">
+<link rel="stylesheet" href="src/ui/menu.css">
+<link rel="stylesheet" href="src/ui/mobile.css">
+</head>
+<body>
+<div id="wrap"></div>
+<div id="ov"></div>
+<div id="hud" class="panel">
+  <section id="profile">
+    <div id="crest"></div>
+    <div id="identity"><div class="row"><b id="heroName"></b><span>Nv. <b id="lv"></b></span></div>
+    <div class="bar"><i id="hpb"></i><span>Vida</span><b id="hpt"></b></div>
+    <div class="bar mp"><i id="mpb"></i><span>Mana</span><b id="mpt"></b></div></div>
+  </section>
+  <div class="row" id="metrics"><span id="xpText"></span><span><strong>◈</strong> <b id="gd"></b> ouro</span></div>
+  <div class="bar xp"><i id="xpb"></i></div>
+  <div id="gear"><span id="arm"></span><span id="effects"></span></div>
+  <div class="row" id="hudMenu"><button id="chr">Visual</button><button id="help">Guia (H)</button></div>
+</div>
+<div id="enemyUI">
+  <section id="focus" class="panel" hidden><div class="row"><b id="focusName"></b><span id="focusLife"></span></div>
+  <div class="bar"><i id="foeHp"></i></div><div class="row"><span id="foeState"></span><span id="combo"></span></div></section>
+  <div id="alertHit" hidden><b id="threat"></b><i id="clockBar"></i></div>
+</div>
+<div id="feedback"><div id="verdict" role="status"></div><div id="moveTip"></div></div>
+<dialog id="manual" class="panel" aria-labelledby="guideTitle">
+  <header><div><small>HINÁRIA　 /　 PAUSA</small><h2 id="guideTitle">Guia de combate</h2></div><button id="done">Voltar</button></header>
+  <div class="controls">
+    <b>V ou Vila</b><span>Vista aérea de Vilarrubra e rotas pelos bairros</span>
+    <b>G ou minimapa</b><span>Atlas, portais e rotas para as arenas</span>
+    <b>WASD ou setas</b><span>Andar e parar de perseguir</span>
+    <b>Botão ⚔ ou L</b><span>Atacar livre (combo 4 hits em arco · segurar = Quebra-Guarda · timing = Clash!)</span>
+    <b>Clique esquerdo</b><span>Atacar inimigo, conversar ou andar até o ponto</span>
+    <b>Clique direito</b><span>Usar o primeiro poder no alvo</span>
+    <b>Arrastar ou Q / E</b><span>Girar a câmera. Use a roda para o zoom</span>
+    <b>Tab ou T</b><span>Trocar de inimigo. Shift + Tab volta</span>
+    <b>Espaço</b><span>Esquivar na direção do movimento ou recuar</span>
+    <b>Esc</b><span>Cancelar o alvo e a rota</span>
+    <b>F · J · Enter</b><span>Interagir · Missões e rotas · Registro</span>
+    <b>R ou 4</b><span>Replay após treinar com Yoki</span>
+  </div>
+  <p>O terceiro ataque seguido no mesmo alvo ativa <b>Eco</b>, causa dano extra e desacelera. Saia do círculo vermelho antes que o anel se complete. Esquivar no instante do golpe recupera 5 de mana.</p>
+  <section id="powers"></section>
+  <details id="mixer"><summary>Som e efeitos visuais</summary>
+    <div id="mixGrid"><label>Geral<input type="range" min="0" max="100" id="mix-master"><output></output></label><label>Combate<input type="range" min="0" max="100" id="mix-combat"><output></output></label><label>Ambiente<input type="range" min="0" max="100" id="mix-world"><output></output></label><label>Interface<input type="range" min="0" max="100" id="mix-ui"><output></output></label></div>
+    <label>Densidade dos efeitos <select id="mix-density"><option value="low">Leve</option><option value="normal">Normal</option><option value="high">Intensa</option></select></label>
+  </details>
+  <footer><label><input type="checkbox" id="sound"> Som (M)</label><label><input type="checkbox" id="reduce"> Reduzir movimento</label><label><input type="checkbox" id="large"> HUD maior</label></footer>
+</dialog>
+<div id="con" class="panel">
+  <div id='chips'></div><div id="log"></div>
+  <input id="say" placeholder="Enter para falar, Esc para voltar a andar" autocomplete="off" enterkeyhint="send">
+</div>
+<button id='chatb'>Registro</button><div id='toast'></div>
+<div id='joy'><i id='knob'></i></div>
+<div id='mmw'><canvas id='mm'></canvas><button id='cityOpen'>Vila <kbd>V</kbd></button><button id='atlasOpen'>Atlas <kbd>G</kbd></button><button id='mmx' title='Minimapa'>&#9678;</button></div>
+<div id='hot'><button id='tg'></button><button id='s0'></button><button id='s1'></button><button id='s2'></button><button id='s3' style='display:none'></button><button id='dash'></button><button id='atk'></button></div>
+<div id="ccw" inert><div id="cc" class="panel"><div class='cch'><b>Escolha seu herói</b></div><div id="cls"></div><div id="loadout"></div><div id="wardrobe">
+  <div class="wardTabs" aria-label="Coleções">
+    <button data-shelf="shonen" aria-pressed="true">⚡ Sessão Anime</button>
+    <button data-shelf="anime" aria-pressed="false">Viajantes</button>
+    <button data-shelf="classic" aria-pressed="false">Clássicas</button>
+    <button id="turnHero" title="Girar modelo em 90 graus"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8A7 7 0 1 0 16 14M17 2V8H11"/></svg>Girar</button>
+  </div>
+  <div id="travelers"></div><div id="skn" hidden></div>
+  <div id="costume" aria-live="polite"></div>
+</div><button id="go">Jogar</button></div></div>
+<dialog id="cityBook" aria-labelledby="cityTitle">
+ <header><div><small>HINÁRIA　 /　 CAPITAL DO SOL</small><h2 id="cityTitle">Vilarrubra Real</h2></div><button id="cityClose">Voltar</button></header>
+ <div class="cityGrid">
+  <section>
+    <div id="cityPlan"><canvas id="cityView" width="1350" height="1200" aria-label="Vista aérea de Vilarrubra"></canvas><i id="cityHero" hidden></i></div>
+    <footer><span>Norte acima · Escolha um destino para traçar a rota</span><button id="cityPins">Ocultar pontos</button></footer>
+  </section>
+  <aside><nav id="cityList" aria-label="Destinos da vila"></nav><h3 id="cityName"></h3><div id="cityDetail"></div><button id="cityWalk"></button></aside>
+ </div>
+</dialog>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+ <header><div><small>HINÁRIA　 /　 REINOS DO ECLIPSE</small><h2 id="atlasTitle">Atlas de Hinária</h2></div><div id="atlasProgress"></div><button id="atlasClose">Voltar</button></header>
+ <div class="atlasBody">
+  <section><canvas id="atlasMap" width="1024" height="1024" aria-label="Mapa do continente. Escolha um destino ou clique em uma coroa para marcar a arena."></canvas>
+  <footer><span>● Você　◆ Portal　♛ Arena</span><span id="atlasPlaces"></span></footer></section>
+  <aside><nav id="atlasList" aria-label="Regiões"></nav>
+    <div id="atlasDetail"><small id="atlasInfo"></small><h3 id="atlasName"></h3><p id="atlasStory"></p>
+    <button id="atlasBoss" title="Marcar a arena no mapa"></button></div>
+    <div id="atlasActions"><div id="atlasTip" role="status"></div><div><button id="atlasWalk">Ir a pé</button><button id="atlasTrip">Viajar</button></div></div>
+  </aside>
+ </div>
+</dialog>
+<div id='cover'>
+  <div id="cv" aria-label="Vilarrubra Real ao vivo em 3D"></div>
+  <div class="cover-scrim" aria-hidden="true"></div>
+  <div class="cover-frame" aria-hidden="true"></div>
+
+  <aside class="cover-sidebar">
+    <header class="cover-top">
+      <div class="cover-edition"><i></i>VILARRUBRA REAL · ECLIPSE V12</div>
+      <div class="cover-logo-wrap">
+        <svg class="cover-crest" viewBox="0 0 120 120" aria-hidden="true">
+          <g class="ring-spin" fill="none" stroke="#ffd87d" stroke-width="1.2">
+            <circle cx="60" cy="60" r="52" stroke-dasharray="4 6"/>
+            <circle cx="60" cy="60" r="42" stroke-opacity=".55"/>
+            <path d="M60 4v12M60 104v12M4 60h12M104 60h12M20 20l8 8M92 92l8 8M100 20l-8 8M28 92l-8 8" stroke-width="1.5"/>
+          </g>
+          <g class="ring-rev" fill="none" stroke="#8deeff" stroke-width="1">
+            <polygon points="60,16 98,60 60,104 22,60" stroke-opacity=".65"/>
+            <circle cx="60" cy="60" r="24" stroke="#ffe59c" stroke-dasharray="2 5"/>
+          </g>
+        </svg>
+        <h1>HINÁRIA</h1>
+      </div>
+      <div class="cover-divider" aria-hidden="true"><span></span><b></b><span></span></div>
+      <p>Um Mundo Além dos Sonhos</p>
+    </header>
+
+    <div class="cover-actions-block">
+      <div id="slot" role="status"></div>
+      <div class="startActions"><button id="resume" hidden>Continuar</button><button id="play" disabled>Carregando…</button></div>
+      <nav class="collections" aria-label="Explorar o mundo">
+        <button id="cityCover" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Ver Vilarrubra</button>
+        <button id="atlasCover" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.6 6.4-5.8 2 2.6-6.4 5.8-2z"/></svg>Atlas do mundo</button>
+        <button id="gallery" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6-9 9-6-6 9-9zM3 21l4-4M13 7l4 4"/></svg>Galeria 3D</button>
+        <button id="preview" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Efeitos e sons</button>
+        <button data-mute>Som ligado</button>
+      </nav>
+    </div>
+
+    <small class="cover-foot">MUNDO 3D VIVO · SESSÃO ANIME · 5 GUARDIÕES · 100% OFFLINE</small>
+  </aside>
+
+  <section class="cover-stage-ui" aria-label="Heróis em destaque">
+    <div id="heroSpotlight" aria-live="polite">Cavaleiro · Lâmina solar, escudos e contra-ataques brutais</div>
+    <div class="roster-pills" id="rosterPills">
+      <button type="button" data-hero="0" style="--rc:#ffd24a" aria-pressed="true"><i></i>Cavaleiro</button>
+      <button type="button" data-hero="1" style="--rc:#6df5c6"><i></i>Paladino</button>
+      <button type="button" data-hero="2" style="--rc:#ff7a45"><i></i>Feiticeiro</button>
+      <button type="button" data-hero="3" style="--rc:#6be2ff"><i></i>Druida</button>
+      <span class="rp-sep" aria-hidden="true"></span>
+      <button type="button" data-hero="4" style="--rc:#ff9b2e"><i></i>Naruto</button>
+      <button type="button" data-hero="5" style="--rc:#ff4252"><i></i>Luffy</button>
+      <button type="button" data-hero="6" style="--rc:#ffe14a"><i></i>Goku</button>
+      <button type="button" data-hero="7" style="--rc:#49e07c"><i></i>Zoro</button>
+      <button type="button" data-hero="8" style="--rc:#a855f7"><i></i>Sasuke</button>
+      <button type="button" data-hero="9" style="--rc:#818cf8"><i></i>Jotaro</button>
+    </div>
+  </section>
+  <dialog id="audition" aria-label="Efeitos e sons">
+    <header><div><small>HINÁRIA　 /　 RESSONÂNCIA</small><h2>Efeitos e sons</h2></div><button id="endPreview">Voltar</button></header>
+    <div id="showcase"></div>
+    <div id="castLabel"><b></b><span></span></div>
+    <div class="fxPicks"><select aria-label="Grupo de efeitos" id="fxGroup"></select><select aria-label="Efeito" id="fxName"></select></div>
+    <div class="fxBar"><button data-mute>Som ligado</button><button id="again">Reproduzir</button><label><input type="checkbox" id="repeatFx"> Repetir</label></div>
+  </dialog>
+  <dialog id="showroom" aria-label="Galeria 3D">
+    <header><span>HINÁRIA　/　GALERIA 3D</span><button id="closeModels">Voltar</button></header>
+    <output id="modelCategory"></output>
+    <div class="picker"><button id="previousModel" aria-label="Anterior">‹</button>
+      <select aria-label="Modelo" id="modelChoice"></select>
+      <button id="nextModel" aria-label="Próximo">›</button></div>
+    <div id="modelStage"></div>
+    <div class="options">
+      <select aria-label="Animação" id="modelAnim"><option value="idle">Repouso</option><option value="walk">Caminhar</option><option value="run">Correr</option><option value="cast">Ataque</option><option value="echo">Eco</option><option value="wind">Preparo</option><option value="dash">Esquiva</option><option value="hit">Impacto</option><option value="stun">Atordoado</option><option value="fall">Queda</option></select>
+      <label>Zoom <input type="range" id="modelZoom" min=".62" max="2.2" step=".01" value="1"></label>
+    </div>
+    <div class="help">Arraste para girar o modelo</div>
+  </dialog>
+</div>
+<script>
+function fitScreen() { document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px'); }
+fitScreen();
+addEventListener('resize', fitScreen);
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

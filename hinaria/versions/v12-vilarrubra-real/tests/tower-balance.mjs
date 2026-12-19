@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {canEnterTower,scaleTowerReward,TOWER_MIN_LEVEL,TOWER_REWARD_MULT} from '../src/combat/towerBalance.js';
+assert.equal(TOWER_MIN_LEVEL,25);assert.equal(TOWER_REWARD_MULT,.65);
+for(let lv=1;lv<25;lv++)assert.equal(canEnterTower(lv),false);
+for(const lv of [25,26,65,100])assert.equal(canEnterTower(lv),true);
+assert.equal(canEnterTower(undefined),false);
+assert.equal(scaleTowerReward(100),65);assert.equal(scaleTowerReward(1000),650);assert.equal(scaleTowerReward(1283640),834366);
+const t=readFileSync(new URL('../src/combat/tower.js',import.meta.url),'utf8');const c=readFileSync(new URL('../src/combat/combat.js',import.meta.url),'utf8');
+assert.match(t,/export function enterTower\(\) \{[\s\S]*?if \(!canEnterTower\(g.P.lv\)\)[\s\S]*?return;[\s\S]*?active = true/);
+assert.match(t,/d.entryBtn.disabled = locked/);assert.match(t,/const bonusGold = scaleTowerReward/);assert.match(t,/const bonusXp = scaleTowerReward/);
+assert.match(c,/enemy.tower \? scaleTowerReward\(baseGold\) : Math.round\(baseGold\)/);assert.match(c,/enemy.tower \? scaleTowerReward\(baseXp\) : Math.round\(baseXp\)/);
+console.log('PASS Tower: level 25 gate, 65% gold/XP on kills and floor clears, non-tower unchanged');
