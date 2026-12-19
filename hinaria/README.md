@@ -2,9 +2,9 @@
 
 Versão 1.3.0-beta.4, Three.js r160, PixiJS 8.6.6 no desktop, Canvas2D para o HUD touch e Capacitor 7 no Android.
 
-O [README principal](../README.md) contém estrutura, instalação, build e publicação. As [correções e otimizações mobile](docs/MOBILE_1.3.0-beta.4.md) têm medições e limitações. O APK beta limita a iluminação da vila, simplifica materiais do cenário e inicia sem exigir import maps no WebView.
+Consulte o [guia para jogar](../README.md) ou o [guia de desenvolvimento](docs/DESENVOLVIMENTO.md) para compilar, testar e publicar. As [correções e otimizações mobile](docs/MOBILE_1.3.0-beta.4.md) têm medições e limitações. O APK beta limita a iluminação da vila, simplifica materiais do cenário e inicia sem exigir import maps no WebView.
 
-Nesta pasta:
+## Comandos dentro de `hinaria/`
 
 ```bash
 npm ci
@@ -34,11 +34,17 @@ A geração padrão usa a semente 11 e registra semente/versão no diagnóstico 
 - Touch: analógico à esquerda e ações à direita; movimento e ataque aceitam dois dedos simultâneos.
 - F3 ou Configurações → Diagnóstico: métricas reais, exportação JSON e estado gráfico.
 
+## Progresso e desempenho
+
 Novo Jogo permite escolher uma das cinco classes. Salvar e Continuar preservam a aventura completa, incluindo o intervalo restante do poder do machado; saves antigos continuam válidos. O perfil automático mobile usa alvo de 30 FPS e mantém a preferência manual de 30/60 FPS sem apagar saves.
+
+## Android e áudio
 
 O Android requer WebView 80 ou superior e WebGL disponível. A inicialização oferece progresso e Recarregar em caso de erro; componentes antigos recebem uma página de orientação para atualizar WebView/Chrome. O pacote Android usa versão 1.3.0-beta.4, código 9. Consulte `SHA256SUMS.txt` e `MOBILE_TEST_RESULTS.json` da release para tamanho, hash e verificação da assinatura do APK final.
 
 `mobile-assets/audio/` contém as variantes Android das duas músicas de chefes. Os originais continuam em `assets/audio/`; o build confere os hashes antes de substituir as cópias em `www/`. Para gerar novas variantes, instale FFmpeg/FFprobe e execute `python3 tools/prepare-mobile-audio.py`.
+
+## Studio e bibliotecas
 
 Os laboratórios executam em páginas independentes; o jogo mantém seu animador e os encaixes corrigidos da versão 1.2.1. O gerador Java conserva seu snapshot histórico para reproduzir os clipes anteriores.
 
